@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latex Furniture UK | Sofas, Beds, Mattresses & Wardrobes</title>
+<meta name="description" content="Sofas, beds, mattresses and wardrobes with delivery across the UK. Message us on WhatsApp for prices and availability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== EDIT COLOURS HERE ===== */
+:root{--deep:#0F3D3E;--sage:#E4EBE7;--brass:#B8893B;--paper:#fff;--ink:#1C2326;--muted:#5b676a;--line:#dfe4e1;--wa:#1FA855}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15;color:var(--deep)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;padding:12px 22px;border-radius:4px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700}
+.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{filter:brightness(.92)}
+.btn-dark{background:var(--deep);color:#fff}.btn-dark:hover{background:#0a2c2d}
+.btn-line{border-color:#fff;color:#fff}.btn-line:hover{background:#fff;color:var(--deep)}
+
+.top{background:var(--deep);color:#fff;text-align:center;padding:8px 12px;font-size:.92rem}
+.top a{color:#fff;font-weight:700}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.logo{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:1.35rem;color:var(--deep);text-decoration:none}
+.bar .right{display:flex;align-items:center;gap:16px}
+.bar .tel{text-decoration:none;font-weight:700}
+@media(max-width:560px){.bar .tel{display:none}}
+.menu{border-top:1px solid var(--line)}
+.menu .wrap{display:flex;gap:26px;overflow-x:auto;white-space:nowrap}
+.menu a{padding:12px 0;text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
+.menu a:hover{border-color:var(--brass)}
+
+.hero{background:var(--deep);color:#fff;padding:70px 0 76px}
+.hero h1{color:#fff;font-size:clamp(2.1rem,6vw,3.6rem);max-width:16ch}
+.hero p{max-width:46ch;margin:18px 0 28px;font-size:1.1rem;color:#d6e3de}
+.hero .btn{margin:0 8px 10px 0}
+
+.trust{background:var(--sage)}
+.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px;padding-top:16px;padding-bottom:16px;font-weight:500;text-align:center}
+
+section{padding:60px 0}
+section h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:8px}
+.lead{max-width:58ch;margin-bottom:28px;color:var(--muted)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.tile{background:var(--sage);border-radius:8px;padding:26px 22px;text-decoration:none;display:flex;flex-direction:column;gap:14px;min-height:210px;justify-content:space-between}
+.tile:hover{background:#d6e1da}
+.tile svg{width:70px;height:70px;stroke:var(--deep);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile h3{font-size:1.4rem}
+.tile span{font-weight:700;color:var(--deep);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:4px}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{padding:8px 16px;border:1px solid var(--deep);background:#fff;color:var(--deep);border-radius:999px;font:inherit;font-weight:500;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--deep);color:#fff}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{aspect-ratio:4/3;background:var(--sage);display:grid;place-items:center}
+.card .img img{width:100%;height:100%;object-fit:cover}
+.card .img svg{width:64px;height:64px;stroke:var(--deep);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card .b{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.1rem}
+.card .cat{font-size:.88rem;color:var(--muted)}
+.card .price{font-weight:700;margin-bottom:8px}
+.card .btn{margin-top:auto;text-align:center;padding:10px}
+
+.about{background:var(--sage)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:760px){.about .wrap,.contact-grid{grid-template-columns:1fr}}
+.about ul{list-style:none;padding:0;display:grid;gap:14px}
+.about li{padding-left:26px;position:relative}
+.about li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:3px;background:var(--brass)}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.details p{margin-bottom:12px}.details strong{display:block;color:var(--deep)}
+form{display:grid;gap:12px}
+label{font-weight:500;font-size:.95rem}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #aeb9b4;border-radius:4px;font:inherit;background:#fff}
+textarea{min-height:110px;resize:vertical}
+
+footer{background:var(--deep);color:#d6e3de;padding:46px 0 24px;font-size:.95rem}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px;margin-bottom:28px}
+footer h3{color:#fff;font-size:1.05rem;margin-bottom:10px}
+footer ul{list-style:none;padding:0;display:grid;gap:7px}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+footer .copy{border-top:1px solid rgba(255,255,255,.2);padding-top:16px}
+
+dialog{border:none;border-radius:10px;padding:0;max-width:760px;width:calc(100% - 28px);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.pm{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:700px){.pm{grid-template-columns:1fr}}
+.pm .g{background:var(--sage);padding:12px}
+.pm .big{aspect-ratio:4/3;display:grid;place-items:center;background:#fff;border-radius:6px;overflow:hidden}
+.pm .big img{width:100%;height:100%;object-fit:contain}
+.pm .big svg{width:80px;height:80px;stroke:var(--deep);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pm .th{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pm .th button{width:62px;height:62px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:#fff}
+.pm .th button[aria-current="true"]{border-color:var(--deep)}
+.pm .th img{width:100%;height:100%;object-fit:cover}
+.pm .t{padding:22px;display:flex;flex-direction:column;gap:10px}
+.pm .t p{white-space:pre-line;color:var(--ink)}
+.pm .x{align-self:flex-end;background:none;border:none;font-size:1.6rem;cursor:pointer;line-height:1;color:var(--deep)}
+.card{cursor:pointer}
+.empty{color:var(--muted);padding:20px 0}
+</style>
+</head>
+<body>
+
+<div class="top">Delivery across the UK. Message us on <a href="https://wa.me/447405175920" target="_blank" rel="noopener">WhatsApp</a> for prices and availability.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Latex Furniture UK</a>
+    <div class="right">
+      <a class="tel" href="tel:+447405175920">07405 175920</a>
+      <a class="btn btn-wa" href="https://wa.me/447405175920?text=Hello%20Latex%20Furniture%20UK%2C%20I%27d%20like%20to%20ask%20about%20your%20furniture." target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+  </div>
+  <nav class="menu" aria-label="Categories">
+    <div class="wrap">
+      <a href="#shop" data-go="all">All products</a>
+      <a href="#shop" data-go="Sofas">Sofas</a>
+      <a href="#shop" data-go="Beds">Beds</a>
+      <a href="#shop" data-go="Mattresses">Mattresses</a>
+      <a href="#shop" data-go="Wardrobes">Wardrobes</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Furniture for every room, delivered across the UK</h1>
+    <p>Sofas, beds, mattresses and wardrobes. Message us for prices, sizes and availability and we’ll reply quickly.</p>
+    <a class="btn btn-wa" href="https://wa.me/447405175920?text=Hello%20Latex%20Furniture%20UK%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">Get a quote on WhatsApp</a>
+    <a class="btn btn-line" href="#shop">Shop all products</a>
+  </div>
+</div>
+
+<div class="trust"><div class="wrap">
+  <div>UK-wide delivery</div>
+  <div>Quick replies on WhatsApp</div>
+  <div>Sofas, beds, mattresses and wardrobes</div>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <h2>Shop by category</h2>
+    <p class="lead">Choose a category to see what we have.</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<section id="shop" style="padding-top:20px">
+  <div class="wrap">
+    <h2>Our products</h2>
+    <p class="lead">Tap any product to see photos, price and details.</p>
+    <div class="filters" id="filters"></div>
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<section id="delivery" class="about">
+  <div class="wrap">
+    <div>
+      <h2>Delivery across the UK</h2>
+      <p class="lead">We deliver to addresses throughout the UK.</p>
+    </div>
+    <ul>
+      <li>Tell us your postcode when you message and we’ll confirm the delivery time and cost.</li>
+      <li>Send us the room size or the bed size you need and we’ll suggest what fits.</li>
+      <!-- Add more points here, e.g. assembly, returns, payment methods -->
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="details">
+      <h2>Contact us</h2>
+      <p class="lead">The fastest way to reach us is WhatsApp.</p>
+      <p><strong>WhatsApp and phone</strong><a href="https://wa.me/447405175920" target="_blank" rel="noopener">+44 7405 175920</a></p>
+      <p><strong>Email</strong><a href="mailto:Latexfurnitureuk@gmail.com">Latexfurnitureuk@gmail.com</a></p>
+      <p><strong>Address</strong>[Add your business address here]</p>
+    </div>
+    <!-- Replace YOUR_FORM_ID with the ID from your free Formspree form (formspree.io) -->
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+      <div><label for="email">Email or phone</label><input id="email" name="contact" required></div>
+      <div><label for="item">What are you looking for?</label>
+        <select id="item" name="item"><option>Sofa</option><option>Bed</option><option>Mattress</option><option>Wardrobe</option><option>Something else</option></select>
+      </div>
+      <div><label for="msg">Message</label><textarea id="msg" name="message" placeholder="Size, colour, postcode..."></textarea></div>
+      <button class="btn btn-dark" type="submit">Send enquiry</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Latex Furniture UK</h3><p>Sofas, beds, mattresses and wardrobes with delivery across the UK.</p></div>
+      <div><h3>Products</h3><ul>
+        <li><a href="#shop" data-go="Sofas">Sofas</a></li><li><a href="#shop" data-go="Beds">Beds</a></li>
+        <li><a href="#shop" data-go="Mattresses">Mattresses</a></li><li><a href="#shop" data-go="Wardrobes">Wardrobes</a></li></ul></div>
+      <div><h3>Customer care</h3><ul>
+        <li><a href="#delivery">Delivery information</a></li><li><a href="#contact">Contact us</a></li>
+        <!-- Add Returns, Privacy Policy, Terms pages here later --></ul></div>
+      <div><h3>Contact</h3><ul>
+        <li><a href="https://wa.me/447405175920" target="_blank" rel="noopener">WhatsApp 07405 175920</a></li>
+        <li><a href="mailto:Latexfurnitureuk@gmail.com">Latexfurnitureuk@gmail.com</a></li>
+        <li>Opening hours: [add here]</li></ul></div>
+    </div>
+    <div class="copy">© <span id="yr">2026</span> Latex Furniture UK</div>
+  </div>
+</footer>
+<dialog id="dlg" aria-label="Product details"></dialog>
+
+<script>
+/* Products are loaded from data/products.json (edit them in the admin panel, no code needed). */
+const WA="447405175920";
+const CATS=["Sofas","Beds","Mattresses","Wardrobes"];
+const ICON={
+ Sofas:'<path d="M10 28v-6a6 6 0 0 1 6-6h32a6 6 0 0 1 6 6v6"/><path d="M6 36a6 6 0 0 1 12 0v4h28v-4a6 6 0 0 1 12 0v12H6z"/><path d="M12 52v4M52 52v4"/>',
+ Beds:'<path d="M8 54V14M56 54V32"/><path d="M8 40h48v14"/><path d="M14 40v-8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8"/><path d="M38 40v-6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6"/>',
+ Mattresses:'<rect x="6" y="22" width="52" height="20" rx="4"/><path d="M6 42v6M58 42v6"/><path d="M16 22v20M26 22v20M36 22v20M46 22v20"/>',
+ Wardrobes:'<rect x="10" y="6" width="44" height="50" rx="3"/><path d="M32 6v50"/><path d="M27 30v6M37 30v6"/><path d="M14 56v3M50 56v3"/>'
+};
+const svg=c=>'<svg viewBox="0 0 64 64" aria-hidden="true">'+(ICON[c]||ICON.Sofas)+'</svg>';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let PRODUCTS=[],cur='all';
+const imgs=p=>Array.isArray(p.images)?p.images.filter(Boolean):(p.images?[p.images]:[]);
+
+document.getElementById('tiles').innerHTML=CATS.map(c=>
+ `<a class="tile" href="#shop" data-go="${c}">${svg(c)}<div><h3>${c}</h3><span>Shop ${c.toLowerCase()}</span></div></a>`).join('');
+
+function render(){
+ document.getElementById('filters').innerHTML=['all',...CATS].map(c=>
+  `<button type="button" data-f="${c}" aria-pressed="${c===cur}">${c==='all'?'All':c}</button>`).join('');
+ const list=PRODUCTS.map((p,i)=>[p,i]).filter(([p])=>cur==='all'||p.category===cur);
+ document.getElementById('products').innerHTML=list.length?list.map(([p,i])=>{
+  const im=imgs(p);
+  return `<article class="card" data-i="${i}" tabindex="0" role="button" aria-label="View ${esc(p.title)}"><div class="img">${im[0]?`<img src="${esc(im[0])}" alt="${esc(p.title)}" loading="lazy">`:svg(p.category)}</div>
+   <div class="b"><span class="cat">${esc(p.category)}</span><h3>${esc(p.title)}</h3><div class="price">${esc(p.price)}</div></div></article>`}).join('')
+  :'<p class="empty">No products in this category yet.</p>';
+}
+function openP(i){
+ const p=PRODUCTS[i],im=imgs(p),d=document.getElementById('dlg');
+ d.innerHTML=`<div class="pm"><div class="g"><div class="big" id="big">${im[0]?`<img src="${esc(im[0])}" alt="${esc(p.title)}">`:svg(p.category)}</div>
+  ${im.length>1?`<div class="th">${im.map((u,k)=>`<button type="button" data-u="${esc(u)}" aria-current="${k===0}" aria-label="Photo ${k+1}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>`:''}</div>
+  <div class="t"><button class="x" type="button" aria-label="Close" id="cls">×</button><span class="cat">${esc(p.category)}</span><h2>${esc(p.title)}</h2>
+  <div class="price" style="font-size:1.25rem;font-weight:700">${esc(p.price)}</div><p>${esc(p.description)}</p>
+  <a class="btn btn-wa" href="${wa('Hello, I’m interested in: '+p.title)}" target="_blank" rel="noopener">Enquire on WhatsApp</a></div></div>`;
+ d.showModal();
+}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.f;render();}});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-go]');if(a){cur=a.dataset.go;render();return}
+ const c=e.target.closest('.card');if(c){openP(+c.dataset.i);return}
+ const t=e.target.closest('.th button');if(t){document.getElementById('big').innerHTML=`<img src="${t.dataset.u}" alt="">`;document.querySelectorAll('.th button').forEach(x=>x.setAttribute('aria-current',x===t));return}
+ if(e.target.id==='cls'||e.target===document.getElementById('dlg'))document.getElementById('dlg').close();
+});
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openP(+c.dataset.i)}});
+fetch('data/products.json?v='+Date.now()).then(r=>r.json()).then(d=>{PRODUCTS=Array.isArray(d)?d:(d.products||[]);render()}).catch(()=>{render()});
+render();
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
