@@ -1,0 +1,35 @@
+media:
+  - name: photos
+    label: Photos
+    input: images
+    output: /images
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: products
+    label: Products
+    type: file
+    path: data/products.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values: [Sofas, Beds, Mattresses, Wardrobes]
+      - name: price
+        label: Price (e.g. £499)
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: images
+        label: Photos (add as many as you like)
+        type: image
+        list: true
