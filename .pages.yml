@@ -13,23 +13,40 @@ content:
     format: json
     list: true
     fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
+      - {name: title, label: Title, type: string, required: true}
       - name: category
         label: Category
         type: select
         required: true
         options:
           values: [Sofas, Beds, Mattresses, Wardrobes]
-      - name: price
-        label: Price (e.g. £499)
-        type: string
-      - name: description
-        label: Description
-        type: text
-      - name: images
-        label: Photos (add as many as you like)
-        type: image
-        list: true
+      - {name: price, label: "Price (numbers only, e.g. 499)", type: string}
+      - {name: old_price, label: "Old price (optional, for a discount)", type: string}
+      - {name: new, label: "Show in New arrivals", type: boolean}
+      - {name: description, label: Description, type: text}
+      - {name: images, label: Photos, type: image, list: true}
+
+  - name: reviews
+    label: Customer reviews (real ones only)
+    type: file
+    path: data/reviews.json
+    format: json
+    list: true
+    fields:
+      - {name: name, label: Customer name, type: string}
+      - {name: stars, label: Stars (1 to 5), type: number}
+      - {name: text, label: Review, type: text}
+      - name: source
+        label: Where it came from
+        type: select
+        options:
+          values: [Google, Trustpilot, Facebook, Direct]
+      - {name: date, label: Date, type: string}
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: data/settings.json
+    format: json
+    fields:
+      - {name: hero_image, label: Home banner photo (optional), type: image}
