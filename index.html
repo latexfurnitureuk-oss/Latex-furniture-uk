@@ -181,6 +181,9 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .pm .pr s{color:var(--muted);margin-right:6px}.pm .pr{font-size:1.3rem;font-weight:700;color:var(--gold2)}
 .pm .cat{font-size:.88rem;color:var(--muted)}
 .pm h2::after{display:none}
+.ord{margin-top:6px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.ord[hidden]{display:none}.ord small{color:var(--muted);font-size:.82rem}
+.ord textarea{min-height:70px}
 .thanks{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:24px;text-align:center}
 .thanks h3{margin-bottom:8px}.thanks p{color:var(--muted)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -433,19 +436,43 @@ function openP(i){
   ${im.length>1?`<div class="th">${im.map((u,k)=>`<button type="button" data-u="${esc(u)}" aria-current="${k===0}" aria-label="Photo ${k+1}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>`:''}</div>
   <div class="t"><button class="x" type="button" aria-label="Close" id="cls">×</button><span class="cat">${esc(p.category)}${p.type?' · '+esc(p.type):''}</span><h2>${esc(p.title)}</h2>
   <div class="pr">${priceH(p)}${onSale(p)?` <span class="badge" style="position:static;display:inline-block">-${pct(p)}%</span>`:''}</div><p>${esc(p.description)}</p>
-  <a class="btn btn-wa" href="${wa('Hello, I’m interested in: '+p.title)}" target="_blank" rel="noopener">Enquire on WhatsApp</a></div></div>`;
+  <a class="btn btn-wa" href="${wa('Hello, I’m interested in: '+p.title)}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+  <button class="btn btn-gold" type="button" id="ob">Order this item</button>
+  <form class="f ord" id="of" hidden data-t="${esc(p.title)}">
+   <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+   <div><label class="l" for="on">Customer name</label><input id="on" name="name" required autocomplete="name"></div>
+   <div><label class="l" for="om">Mobile number</label><input id="om" name="mobile" type="tel" inputmode="tel" required autocomplete="tel" placeholder="07..."></div>
+   <div><label class="l" for="oa">Address</label><textarea id="oa" name="address" required autocomplete="street-address"></textarea></div>
+   <div><label class="l" for="op">Postcode</label><input id="op" name="postcode" required autocomplete="postal-code"></div>
+   <div><label class="l" for="oi">Item details</label><textarea id="oi" name="item" required>${esc(p.title)}${p.price!==undefined&&p.price!==''?' ('+money(p.price)+')':''}
+Size / colour: </textarea></div>
+   <button class="btn btn-gold" type="submit">Place order request</button>
+   <small>We use these details only to process your order. After you tap the button, WhatsApp opens with your order ready: tap Send to confirm it with us.</small>
+  </form></div></div>`;
  d.showModal();
 }
 document.addEventListener('change',e=>{if(e.target.id==='so'){F.sort=e.target.value;drawGrid()}});
 document.addEventListener('input',e=>{if(e.target.id==='mn'){F.min=e.target.value;drawGrid()}if(e.target.id==='mx'){F.max=e.target.value;drawGrid()}});
 document.addEventListener('click',e=>{
+ if(e.target.id==='ob'){const f=$('#of');f.hidden=!f.hidden;if(!f.hidden){f.scrollIntoView({block:'nearest'});f.querySelector('input[name=name]').focus()}return}
  const c=e.target.closest('[data-i]');if(c){openP(+c.dataset.i);return}
  const t=e.target.closest('.th button');if(t){$('#big').innerHTML=`<img src="${t.dataset.u}" alt="">`;document.querySelectorAll('.th button').forEach(x=>x.setAttribute('aria-current',x===t));return}
  if(e.target.id==='cls'||e.target===$('#dlg'))$('#dlg').close();
 });
 document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openP(+c.dataset.i)}});
+const FORM='https://formspree.io/f/xdegvwqa';
+function orderSubmit(f){
+ const fd=new FormData(f),d=Object.fromEntries(fd);
+ const msg='New order request\nItem: '+d.item+'\nName: '+d.name+'\nMobile: '+d.mobile+'\nAddress: '+d.address+'\nPostcode: '+d.postcode;
+ const url=wa(msg);
+ window.open(url,'_blank');
+ fd.append('_subject','Order request: '+f.dataset.t);fd.append('product',f.dataset.t);
+ fetch(FORM,{method:'POST',body:fd,headers:{Accept:'application/json'}}).catch(()=>{});
+ f.outerHTML='<div class="thanks" role="status"><h3>Almost done</h3><p>WhatsApp should now be open with your order ready. <b>Tap Send</b> in WhatsApp to confirm it with us. We’ll reply to check the details and arrange delivery.</p><p style="margin-top:14px"><a class="btn btn-wa" href="'+url+'" target="_blank" rel="noopener">Open WhatsApp again</a></p></div>';
+}
 document.addEventListener('submit',e=>{
- const f=e.target;if(f.id!=='cf')return;e.preventDefault();
+ const f=e.target;if(f.id==='of'){e.preventDefault();orderSubmit(f);return}
+ if(f.id!=='cf')return;e.preventDefault();
  const bt=f.querySelector('button[type=submit]');bt.disabled=true;bt.textContent='Sending...';
  fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(r=>{
   if(!r.ok)throw 0;
