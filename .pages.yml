@@ -20,11 +20,26 @@ content:
         required: true
         options:
           values: [Sofas, Beds, Mattresses, Wardrobes]
+      - name: type
+        label: Style (optional, must match the category)
+        type: select
+        options:
+          values: [Dylan sofa, Verona sofa, Divan bed, Panel bed, Hilton bed, Florida bed, Ottoman storage bed, Sleigh bed, Arizona bed]
       - {name: price, label: "Price (numbers only, e.g. 499)", type: string}
       - {name: old_price, label: "Old price (optional, for a discount)", type: string}
       - {name: new, label: "Show in New arrivals", type: boolean}
       - {name: description, label: Description, type: text}
       - {name: images, label: Photos, type: image, list: true}
+
+  - name: faqs
+    label: FAQs
+    type: file
+    path: data/faqs.json
+    format: json
+    list: true
+    fields:
+      - {name: question, label: Question, type: string}
+      - {name: answer, label: Answer, type: text}
 
   - name: reviews
     label: Customer reviews (real ones only)
@@ -50,3 +65,7 @@ content:
     format: json
     fields:
       - {name: hero_image, label: Home banner photo (optional), type: image}
+      - {name: feature_image, label: Mattress section photo (optional), type: image}
+      - {name: facebook, label: Facebook page link, type: string}
+      - {name: tiktok, label: TikTok page link, type: string}
+      - {name: instagram, label: Instagram page link, type: string}
