@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Latex Furniture UK | Sofas, Beds, Mattresses & Wardrobes</title>
-<meta name="description" content="Sofas, beds, mattresses and wardrobes with delivery across the UK. Message us on WhatsApp for prices and availability.">
+<meta id="md" name="description" content="Sofas, beds, mattresses and wardrobes with delivery across the UK. Message us on WhatsApp for prices and availability.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Latex Furniture UK"><meta property="og:title" content="Latex Furniture UK | Sofas, Beds, Mattresses & Wardrobes"><meta property="og:description" content="Sofas, beds, mattresses and wardrobes with delivery across the UK.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FurnitureStore","name":"Latex Furniture UK","telephone":"+447405175920","email":"Latexfurnitureuk@gmail.com","areaServed":"GB","description":"Sofas, beds, mattresses and wardrobes with delivery across the UK."}</script>
 <meta name="theme-color" content="#081326">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,6 +181,16 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .pm .pr s{color:var(--muted);margin-right:6px}.pm .pr{font-size:1.3rem;font-weight:700;color:var(--gold2)}
 .pm .cat{font-size:.88rem;color:var(--muted)}
 .pm h2::after{display:none}
+.thanks{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:24px;text-align:center}
+.thanks h3{margin-bottom:8px}.thanks p{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:699px){
+ .bar{padding:8px 12px;gap:8px}.logo{font-size:1.15rem}
+ .bar>.btn-wa{display:none}
+ .soc a{width:30px;height:30px}
+ header.compact .search,header.compact .soc{display:none}
+ .menu .wrap{gap:18px}.menu a{padding:9px 0;font-size:.95rem}
+}
 </style>
 </head>
 <body>
@@ -366,7 +378,8 @@ function contact(){
   <p><strong>WhatsApp and phone</strong><a href="https://wa.me/447405175920" target="_blank" rel="noopener">+44 7405 175920</a></p>
   <p><strong>Email</strong><a href="mailto:Latexfurnitureuk@gmail.com">Latexfurnitureuk@gmail.com</a></p>
   <p><strong>Opening hours</strong>7:00 am to 12:00 midnight (UK time)</p></div>
-  <form class="f" action="https://formspree.io/f/xdegvwqa" method="POST">
+  <form class="f" id="cf" action="https://formspree.io/f/xdegvwqa" method="POST">
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
   <div><label class="l" for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
   <div><label class="l" for="em">Email or phone</label><input id="em" name="contact" required></div>
   <div><label class="l" for="it">What are you looking for?</label><select id="it" name="item">${CATS.map(c=>`<option>${c}</option>`).join('')}<option>Something else</option></select></div>
@@ -382,6 +395,18 @@ function reveal(){
 function social(){
  const h=SOC.filter(([k])=>S[k]).map(([k,n,svg])=>`<a href="${esc(S[k])}" target="_blank" rel="noopener" aria-label="${n}">${svg}</a>`).join('');
  document.querySelectorAll('.soc').forEach(e=>e.innerHTML=h);
+}
+function meta(t,d){document.title=t;const m=$('#md');if(m)m.content=d}
+function metaFor(a,b){
+ const N=' | Latex Furniture UK',cat=CATS.find(c=>slug(c)===a);
+ if(cat){const sub=b&&(SUBS[cat]||[]).find(t=>slug(t)===b);
+  return sub?meta(sub+' | '+cat+N,'Browse our '+sub.toLowerCase()+' range. Delivery across the UK. Message us on WhatsApp for prices and availability.')
+  :meta(cat+N,'Buy '+cat.toLowerCase()+' with delivery across the UK. '+CATINFO[cat]);}
+ const M={all:['All products','Sofas, beds, mattresses and wardrobes with delivery across the UK.'],deals:['Deals and discounts','Reduced-price sofas, beds, mattresses and wardrobes.'],
+  delivery:['UK delivery','We deliver to addresses throughout the UK. Send us your postcode for delivery details.'],faq:['FAQs','Answers about delivery, ordering, sizes and more.'],
+  contact:['Contact us','Contact Latex Furniture UK by WhatsApp, phone or email. Open 7:00 am to 12:00 midnight.'],search:['Search results','Search our sofas, beds, mattresses and wardrobes.']};
+ if(M[a])return meta(M[a][0]+N,M[a][1]);
+ meta('Latex Furniture UK | Sofas, Beds, Mattresses & Wardrobes','Sofas, beds, mattresses and wardrobes with delivery across the UK. Message us on WhatsApp for prices and availability.');
 }
 function route(){
  const h=(location.hash||'#/').replace(/^#\/?/,'');const [a,b]=h.split('/');
@@ -400,7 +425,7 @@ function route(){
  else if(a==='faq'){$('#app').innerHTML=faqHTML().replace('alt reveal','reveal')}
  else if(a==='contact')contact();
  else home();
- window.scrollTo(0,0);reveal();
+ metaFor(a,b);window.scrollTo(0,0);reveal();
 }
 function openP(i){
  const p=P[i],im=imgs(p),d=$('#dlg');
@@ -419,6 +444,16 @@ document.addEventListener('click',e=>{
  if(e.target.id==='cls'||e.target===$('#dlg'))$('#dlg').close();
 });
 document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openP(+c.dataset.i)}});
+document.addEventListener('submit',e=>{
+ const f=e.target;if(f.id!=='cf')return;e.preventDefault();
+ const bt=f.querySelector('button[type=submit]');bt.disabled=true;bt.textContent='Sending...';
+ fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(r=>{
+  if(!r.ok)throw 0;
+  f.outerHTML='<div class="thanks" role="status"><h3>Thank you, we’ve got your message</h3><p>We’ll reply as soon as we can (we’re open 7:00 am to 12:00 midnight, UK time). For a faster answer, message us on WhatsApp.</p><p style="margin-top:14px"><a class="btn btn-wa" href="'+wa('Hello, I just sent an enquiry on your website.')+'" target="_blank" rel="noopener">Chat on WhatsApp</a></p></div>';
+ }).catch(()=>{bt.disabled=false;bt.textContent='Send enquiry';alert('Sorry, the message could not be sent. Please message us on WhatsApp or email Latexfurnitureuk@gmail.com.')});
+});
+const HD=document.querySelector('header');
+window.addEventListener('scroll',()=>{const y=window.scrollY;if(!HD)return;if(y>160)HD.classList.add('compact');else if(y<30)HD.classList.remove('compact')},{passive:true});
 $('#sf').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();if(q)location.hash='#/search/'+encodeURIComponent(q)});
 window.addEventListener('hashchange',route);
 $('#yr').textContent=new Date().getFullYear();
