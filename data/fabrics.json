@@ -1,6 +1,77 @@
 [
-  {"name": "Soft matte", "hidden": false, "colours": ["Cream", "Sand", "Mink", "Seal Grey", "Silver", "Slate", "Charcoal", "Blue", "Plum", "Black"]},
-  {"name": "Plush velvet", "hidden": false, "colours": ["Steel", "Silver", "Grey", "Black", "Mustard Gold", "Duck egg", "Beige", "Teal", "Sapphire", "Maroon", "White", "Pink", "Cream", "Brown"]},
-  {"name": "Chenille", "hidden": true, "colours": ["Cream", "Mink", "Chocolate", "Steel", "Charcoal", "Sky", "Teal", "Purple", "Plum", "Red", "Black"]},
-  {"name": "Crushed velvet", "hidden": true, "colours": ["White", "Silver", "Grey", "Cream", "Camel", "Gold", "Mink", "Truffle", "Teal", "Denim", "Red", "Purple", "Black", "Aubergine", "Pewter", "Pink"]}
+  {
+    "name": "Soft matte",
+    "hidden": false,
+    "colours": [
+      "Cream",
+      "Sand",
+      "Mink",
+      "Seal Grey",
+      "Silver",
+      "Slate",
+      "Charcoal",
+      "Blue",
+      "Plum",
+      "Black"
+    ]
+  },
+  {
+    "name": "Plush velvet",
+    "hidden": false,
+    "colours": [
+      "Steel",
+      "Silver",
+      "Grey",
+      "Black",
+      "Mustard Gold",
+      "Duck egg",
+      "Beige",
+      "Teal",
+      "Sapphire",
+      "Maroon",
+      "White",
+      "Pink",
+      "Cream",
+      "Brown"
+    ]
+  },
+  {
+    "name": "Chenille",
+    "hidden": false,
+    "colours": [
+      "Cream",
+      "Mink",
+      "Chocolate",
+      "Steel",
+      "Charcoal",
+      "Sky",
+      "Teal",
+      "Purple",
+      "Plum",
+      "Red",
+      "Black"
+    ]
+  },
+  {
+    "name": "Crushed velvet",
+    "hidden": false,
+    "colours": [
+      "White",
+      "Silver",
+      "Grey",
+      "Cream",
+      "Camel",
+      "Gold",
+      "Mink",
+      "Truffle",
+      "Teal",
+      "Denim",
+      "Red",
+      "Purple",
+      "Black",
+      "Aubergine",
+      "Pewter",
+      "Pink"
+    ]
+  }
 ]
