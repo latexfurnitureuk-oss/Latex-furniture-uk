@@ -7,20 +7,12 @@
     "old_price": "599",
     "new": true,
     "description": "🛋️ DYLAN SOFA SET - UP TO 50% OFF! 🛋️\nLuxury & comfort for your living room! The stunning Dylan Sofa Set brings elegance and style to your home! ✨\n💰 SAVE UP TO 50% - COMPLETE SOFA SET!\n🛋️ Premium Quality Upholstery\n🎨 Multiple Colour Options\n💪 Durable & Comfortable\n✅ 3+2 Seater Sets Available\n🚚 Fast UK Delivery\n💬 WhatsApp: 07405175920 for best prices!\n📍 London | Manchester | Birmingham | Leeds | Glasgow | Liverpool | Bristol | Edinburgh | Cardiff | Belfast & all UK! 🇬🇧\n⏰ Limited stock - Transform your living room today!",
-    "sizes": [
-      {
-        "sold_out": false
-      },
-      {
-        "sold_out": false
-      }
-    ],
-    "colours": [
-      "Cream"
-    ],
-    "fabrics": [
-      "Soft matt"
-    ],
+    "prices": {
+      "corner": "499"
+    },
+    "old_prices": {
+      "corner": "599"
+    },
     "images": [
       "/images/28ae2dc4-3b12-4eac-875d-af8fb56c4a3b.jpeg"
     ]
