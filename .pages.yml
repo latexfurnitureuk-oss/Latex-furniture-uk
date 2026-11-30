@@ -25,22 +25,48 @@ content:
         type: select
         options:
           values: [Dylan sofa, Verona sofa, Divan bed, Panel bed, Hilton bed, Florida bed, Ottoman storage bed, Sleigh bed, Arizona bed]
-      - {name: price, label: "Price (only if no sizes below, e.g. 499)", type: string}
+      - {name: price, label: "Price (only if no size prices below, e.g. 499)", type: string}
       - {name: old_price, label: "Old price (optional)", type: string}
       - {name: new, label: "Show in New arrivals", type: boolean}
       - {name: description, label: Description, type: text}
-      - name: sizes
-        label: "Sizes and prices (e.g. 3 seater, King size)"
+      - name: prices
+        label: "Prices by size (leave a size empty if you do not sell it)"
         type: object
-        list: true
         fields:
-          - {name: name, label: Size name, type: string}
-          - {name: price, label: Price (numbers only), type: string}
-          - {name: old_price, label: Old price (optional), type: string}
-          - {name: sold_out, label: Out of stock, type: boolean}
-      - {name: colours, label: "Colours for this product (optional)", type: string, list: true}
-      - {name: fabrics, label: "Fabrics for this product (optional)", type: string, list: true}
+          - {name: two_seater, label: "Sofa: 2 seater (£)", type: string}
+          - {name: three_seater, label: "Sofa: 3 seater (£)", type: string}
+          - {name: corner, label: "Sofa: Corner sofa (£)", type: string}
+          - {name: u_shape, label: "Sofa: U-shape sofa (£)", type: string}
+          - {name: single, label: "Bed or mattress: Single 90x190 (£)", type: string}
+          - {name: small_double, label: "Bed or mattress: Small double 120x190 (£)", type: string}
+          - {name: double, label: "Bed or mattress: Double 135x190 (£)", type: string}
+          - {name: king, label: "Bed or mattress: King 150x200 (£)", type: string}
+          - {name: super_king, label: "Bed or mattress: Super king 180x200 (£)", type: string}
+      - name: old_prices
+        label: "Old prices by size (optional, to show a discount)"
+        type: object
+        fields:
+          - {name: two_seater, label: "Sofa: 2 seater (£)", type: string}
+          - {name: three_seater, label: "Sofa: 3 seater (£)", type: string}
+          - {name: corner, label: "Sofa: Corner sofa (£)", type: string}
+          - {name: u_shape, label: "Sofa: U-shape sofa (£)", type: string}
+          - {name: single, label: "Bed or mattress: Single (£)", type: string}
+          - {name: small_double, label: "Bed or mattress: Small double (£)", type: string}
+          - {name: double, label: "Bed or mattress: Double (£)", type: string}
+          - {name: king, label: "Bed or mattress: King (£)", type: string}
+          - {name: super_king, label: "Bed or mattress: Super king (£)", type: string}
       - {name: images, label: Photos, type: image, list: true}
+
+  - name: fabrics
+    label: Fabrics and colours
+    type: file
+    path: data/fabrics.json
+    format: json
+    list: true
+    fields:
+      - {name: name, label: Fabric name, type: string}
+      - {name: hidden, label: Hide this fabric, type: boolean}
+      - {name: colours, label: Colours, type: string, list: true}
 
   - name: faqs
     label: FAQs
@@ -80,5 +106,3 @@ content:
       - {name: facebook, label: Facebook page link, type: string}
       - {name: tiktok, label: TikTok page link, type: string}
       - {name: instagram, label: Instagram page link, type: string}
-      - {name: default_colours, label: "Default colours for sofas and beds", type: string, list: true}
-      - {name: default_fabrics, label: "Default fabrics for sofas and beds", type: string, list: true}
