@@ -1,0 +1,25 @@
+[
+  {
+    "title": "Latex Divan Bed",
+    "type": "Divan bed",
+    "new": true,
+    "description": "🛏️ DIVAN BEDS + MATTRESS - UP TO 50% OFF! 🛏️\nComplete bedroom solution in ONE package! ✨\n✅ Divan Base + Premium Mattress INCLUDED\n✅ Storage Drawers Available (2 or 4 drawers)\n✅ All Sizes | Multiple Colours\n✅ Perfect for Small Spaces!\n💬 WhatsApp: 07405175920 for instant quotes!\n📍 Delivering across London, Manchester, Birmingham, Leeds, Glasgow, Liverpool, Bristol, Edinburgh, Cardiff, Belfast & all UK! 🇬🇧\n⏰ Limited stock - Order now!",
+    "prices": {
+      "single": "130",
+      "small_double": "175",
+      "double": "175",
+      "king": "190",
+      "super_king": "230"
+    },
+    "prices_mattress": {
+      "single": "150",
+      "small_double": "200",
+      "double": "200",
+      "king": "240",
+      "super_king": "260"
+    },
+    "images": [
+      "/images/898cb304-9e62-4835-ba61-29003405fcef.jpeg"
+    ]
+  }
+]
