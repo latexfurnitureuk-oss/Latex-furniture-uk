@@ -17,7 +17,7 @@ const HEADER=`<div class="top">Delivery across the UK. Open 7:00 am to 12:00 mid
     <div class="cols">
       <div><h3>Latex Furniture UK</h3><p>Sofas, beds, mattresses and wardrobes with delivery across the UK.</p><div class="soc" style="margin-top:12px"></div></div>
       <div><h3>Products</h3><ul><li><a href="sofas.html">Sofas</a></li><li><a href="beds.html">Beds</a></li><li><a href="mattresses.html">Mattresses</a></li><li><a href="wardrobes.html">Wardrobes</a></li><li><a href="deals.html">Deals</a></li></ul></div>
-      <div><h3>Customer care</h3><ul><li><a href="delivery.html">Delivery information</a></li><li><a href="faq.html">FAQs</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
+      <div><h3>Customer care</h3><ul><li><a href="delivery.html">Delivery information</a></li><li><a href="returns.html">Returns and warranty</a></li><li><a href="faq.html">FAQs</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
       <div><h3>Contact</h3><ul>
         <li><a href="https://wa.me/447405175920" target="_blank" rel="noopener">WhatsApp 07405 175920</a></li>
         <li><a href="mailto:Latexfurnitureuk@gmail.com">Latexfurnitureuk@gmail.com</a></li>
@@ -187,6 +187,14 @@ function delivery(){
   <li>We’re open 7:00 am to 12:00 midnight (UK time). Message us on WhatsApp any time in those hours.</li></ul>
   <p style="margin-top:24px"><a class="btn btn-wa" href="${wa('Hello, I’d like to ask about delivery to my postcode.')}" target="_blank" rel="noopener">Ask about delivery</a></p></div></section>`;
 }
+function returns(){
+ $('#app').innerHTML=`<section class="info"><div class="wrap"><h1 class="pt">Returns and warranty</h1><p class="lead">Terms can differ by product, so we confirm them with you before you order.</p>
+  <ul><li>Message us about the item you like and we’ll tell you the returns and warranty details for that product.</li>
+  <li>Check your delivery as soon as it arrives and tell us straight away if anything is damaged or not as ordered.</li>
+  <li>Send us photos and your order details on WhatsApp and we’ll help put it right.</li>
+  <li>This page does not affect your legal rights as a customer in the UK.</li></ul>
+  <p style="margin-top:24px"><a class="btn btn-wa" href="${wa('Hello, I’d like to ask about returns and warranty.')}" target="_blank" rel="noopener">Ask about returns</a></p></div></section>`;
+}
 function contact(){
  $('#app').innerHTML=`<section><div class="wrap contact-grid"><div class="details"><h1 class="pt">Contact us</h1><p class="lead">The fastest way to reach us is WhatsApp.</p>
   <p><strong>WhatsApp and phone</strong><a href="https://wa.me/447405175920" target="_blank" rel="noopener">+44 7405 175920</a></p>
@@ -230,6 +238,7 @@ function renderPage(){
  else if(pg==='search'){const q=(pageUrl().get('q')||'').trim(),k=q.toLowerCase();$('#q').value=q;
   listView('Search results','Showing results for “'+esc(q)+'”.',all().filter(([p])=>(p.title+' '+p.description+' '+p.category+' '+(p.type||'')).toLowerCase().includes(k)),false);}
  else if(pg==='delivery')delivery();
+ else if(pg==='returns')returns();
  else if(pg==='faq')$('#app').innerHTML=faqHTML().replace('alt reveal','reveal');
  else if(pg==='contact')contact();
  else if(pg==='product'){const p=P.find(x=>x.id===pageUrl().get('p'));
