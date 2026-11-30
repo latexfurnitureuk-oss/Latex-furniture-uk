@@ -180,7 +180,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .sw{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);display:block}
 .swb{background:none;border:0;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:60px;font:inherit;font-size:.72rem;line-height:1.2;text-align:center;padding:2px}
 .swb[aria-pressed=true]{color:#fff;font-weight:700}.swb[aria-pressed=true] .sw{outline:3px solid var(--gold);outline-offset:2px}
-.fab{margin-bottom:10px}.fn{font-size:.9rem;font-weight:700;color:var(--gold2);margin-bottom:6px}
+.fabg{margin-bottom:10px}.fn{font-size:.9rem;font-weight:700;color:var(--gold2);margin-bottom:6px}
 .chip em{display:block;font-style:normal;font-size:.74rem;color:var(--muted)}
 .err{color:#ff9c8f;font-size:.9rem}
 .thanks{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:24px;text-align:center}
