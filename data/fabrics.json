@@ -37,7 +37,7 @@
   },
   {
     "name": "Chenille",
-    "hidden": false,
+    "hidden": true,
     "colours": [
       "Cream",
       "Mink",
@@ -54,7 +54,7 @@
   },
   {
     "name": "Crushed velvet",
-    "hidden": false,
+    "hidden": true,
     "colours": [
       "White",
       "Silver",
