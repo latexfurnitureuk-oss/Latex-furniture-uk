@@ -184,6 +184,16 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .ord{margin-top:6px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .ord[hidden]{display:none}.ord small{color:var(--muted);font-size:.82rem}
 .ord textarea{min-height:70px}
+.card .pr small{font-size:.75em;color:var(--muted)}
+.opt{margin-top:4px}.ol{font-size:.88rem;color:var(--muted);margin-bottom:6px}.ol b{color:#fff;font-weight:500}
+.oc{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer;text-align:left}
+.chip small{display:block;color:var(--gold2);font-size:.82rem}
+.chip[aria-pressed=true]{border-color:var(--gold);background:rgba(227,176,75,.16)}
+.chip[disabled]{opacity:.45;cursor:not-allowed}.chip[disabled] small{color:var(--muted)}
+.sw{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:2px}
+.err{color:#ff9c8f;font-size:.9rem}
 .thanks{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:24px;text-align:center}
 .thanks h3{margin-bottom:8px}.thanks p{color:var(--muted)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -280,14 +290,17 @@ let P=[],R=[],S={},FQ=FAQ0,CUR=[],F={sort:'new',min:'',max:''};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const num=v=>typeof v==='number'?v:parseFloat(String(v==null?'':v).replace(/[^0-9.]/g,''));
-const money=v=>{const n=num(v);return isNaN(n)?esc(v||''):'£'+n.toLocaleString('en-GB',{maximumFractionDigits:2})};
+const plainMoney=v=>{const n=num(v);return isNaN(n)?String(v==null?'':v):'£'+n.toLocaleString('en-GB',{maximumFractionDigits:2})};
+const money=v=>esc(plainMoney(v));
 const imgs=p=>Array.isArray(p.images)?p.images.filter(Boolean):(p.images?[p.images]:[]);
 const svgI=c=>'<svg viewBox="0 0 64 64" aria-hidden="true">'+(ICON[c]||ICON.Sofas)+'</svg>';
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const slug=s=>String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const onSale=p=>num(p.old_price)>num(p.price)&&num(p.price)>=0;
-const pct=p=>Math.round(100-num(p.price)/num(p.old_price)*100);
-const priceH=p=>onSale(p)?`<s>${money(p.old_price)}</s><b>${money(p.price)}</b>`:`<b>${money(p.price)}</b>`;
+const sz=p=>Array.isArray(p.sizes)?p.sizes.filter(x=>x&&x.name):[];
+const bp=p=>{const a=sz(p).filter(x=>!isNaN(num(x.price)));if(a.length){const u=a.filter(x=>!x.sold_out),l=u.length?u:a;const m=l.reduce((x,y)=>num(y.price)<num(x.price)?y:x);return{price:m.price,old:m.old_price,from:a.length>1}}return{price:p.price,old:p.old_price,from:false}};
+const onSale=p=>{const b=bp(p);return num(b.old)>num(b.price)&&num(b.price)>=0};
+const pct=p=>{const b=bp(p);return Math.round(100-num(b.price)/num(b.old)*100)};
+const priceH=p=>{const b=bp(p),f=b.from?'<small>From </small>':'';return onSale(p)?`<s>${money(b.old)}</s><b>${f}${money(b.price)}</b>`:`<b>${f}${money(b.price)}</b>`};
 const all=()=>P.map((p,i)=>[p,i]);
 
 function card([p,i]){
@@ -359,9 +372,9 @@ function listView(title,sub,items,gallery,extra){
  drawGrid();
 }
 function drawGrid(){
- let l=CUR.filter(([p])=>{const n=num(p.price);return(F.min===''||isNaN(n)||n>=+F.min)&&(F.max===''||isNaN(n)||n<=+F.max)});
- if(F.sort==='lo')l=l.slice().sort((a,b)=>num(a[0].price)-num(b[0].price));
- else if(F.sort==='hi')l=l.slice().sort((a,b)=>num(b[0].price)-num(a[0].price));
+ let l=CUR.filter(([p])=>{const n=num(bp(p).price);return(F.min===''||isNaN(n)||n>=+F.min)&&(F.max===''||isNaN(n)||n<=+F.max)});
+ if(F.sort==='lo')l=l.slice().sort((a,b)=>num(bp(a[0]).price)-num(bp(b[0]).price));
+ else if(F.sort==='hi')l=l.slice().sort((a,b)=>num(bp(b[0]).price)-num(bp(a[0]).price));
  else l=l.slice().reverse();
  $('#gr').innerHTML=grid(l);$('#cnt').textContent=l.length+' product'+(l.length===1?'':'s');
 }
@@ -430,13 +443,34 @@ function route(){
  else home();
  metaFor(a,b);window.scrollTo(0,0);reveal();
 }
+const DEF_COLOURS=["Grey","Black","Silver","Cream","Beige","Navy","Blue","Green","Pink"],DEF_FABRICS=["Crush velvet","Plush velvet","Chenille","Soft matt"];
+const CH={"light grey":"#c3c7ce","dark grey":"#3b3f46","charcoal":"#3b3f46","grey":"#8a8f98","silver":"#c0c5cc","black":"#15171a","white":"#f5f5f2","cream":"#efe6cf","ivory":"#f2ead7","beige":"#cdb99a","mink":"#9b8776","taupe":"#8b7765","brown":"#6b4a2f","chocolate":"#4a2f1f","tan":"#b98a57","gold":"#d4a24a","champagne":"#e6d3a8","navy":"#1d2f5c","royal blue":"#2f62b5","blue":"#2f62b5","teal":"#1f7a7a","green":"#2f7a4d","emerald":"#0f7a55","olive":"#6b7a2f","red":"#b3262d","burgundy":"#6e1a2c","wine":"#6e1a2c","pink":"#e6a3b4","blush":"#e8c4c0","purple":"#5b3a8a","plum":"#5a2a4a","orange":"#d9772b","yellow":"#e3c04a","mustard":"#c9a227"};
+const CHK=Object.keys(CH).sort((a,b)=>b.length-a.length);
+const hex=n=>{const k=String(n).toLowerCase().trim();if(CH[k])return CH[k];const m=CHK.find(w=>k.includes(w));return m?CH[m]:null};
+const listOf=(p,k,def)=>{const a=Array.isArray(p[k])?p[k].filter(Boolean):[];if(a.length)return a;if(p.category!=='Sofas'&&p.category!=='Beds')return[];const d=Array.isArray(S['default_'+k])?S['default_'+k].filter(Boolean):[];return d.length?d:def};
+let PR=null,SEL={};
+function curPrice(){const s=sz(PR)[SEL.size];return s?{price:s.price,old:s.old_price}:{price:bp(PR).price,old:bp(PR).old}}
+function selLines(){const s=sz(PR)[SEL.size],c=curPrice();return[PR.title,s?'Size: '+s.name:'',SEL.colour?'Colour: '+SEL.colour:'',SEL.fabric?'Fabric: '+SEL.fabric:'',c.price!==undefined&&c.price!==''?'Price: '+plainMoney(c.price):''].filter(Boolean).join('\n')}
+function refresh(){
+ const c=curPrice(),sale=num(c.old)>num(c.price);
+ $('#mp').innerHTML=(sale?`<s>${money(c.old)}</s>`:'')+money(c.price)+(sale?` <span class="badge" style="position:static;display:inline-block">-${Math.round(100-num(c.price)/num(c.old)*100)}%</span>`:'');
+ const a=$('#ocn');if(a)a.textContent=SEL.colour||'Choose a colour';
+ const b=$('#ofn');if(b)b.textContent=SEL.fabric||'Choose a fabric';
+ const t=$('#oi');if(t&&t.dataset.auto!=='0')t.value=selLines();
+ const e=$('#eb');if(e)e.href=wa('Hello, I’m interested in:\n'+selLines());
+}
 function openP(i){
- const p=P[i],im=imgs(p),d=$('#dlg');
+ const p=P[i],im=imgs(p),d=$('#dlg'),S0=sz(p),cl=listOf(p,'colours',DEF_COLOURS),fb=listOf(p,'fabrics',DEF_FABRICS);
+ PR=p;SEL={size:S0.length?Math.max(0,S0.findIndex(x=>!x.sold_out)):null,colour:null,fabric:null};
+ const opt=(l,h)=>`<div class="opt"><div class="ol">${l}</div><div class="oc">${h}</div></div>`;
+ const sizeH=S0.length?opt('Size and availability',S0.map((s,k)=>`<button type="button" class="chip" data-sz="${k}" aria-pressed="${k===SEL.size}"${s.sold_out?' disabled':''}>${esc(s.name)}<small>${s.sold_out?'Sold out':money(s.price)}</small></button>`).join('')):'';
+ const clH=cl.length?opt('Colour: <b id="ocn">Choose a colour</b>',cl.map(n=>{const h=hex(n);return h?`<button type="button" class="sw" data-cl="${esc(n)}" style="background:${h}" title="${esc(n)}" aria-label="${esc(n)}" aria-pressed="false"></button>`:`<button type="button" class="chip" data-cl="${esc(n)}" aria-pressed="false">${esc(n)}</button>`}).join('')):'';
+ const fbH=fb.length?opt('Fabric: <b id="ofn">Choose a fabric</b>',fb.map(n=>`<button type="button" class="chip" data-fb="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')):'';
  d.innerHTML=`<div class="pm"><div class="g"><div class="big" id="big">${im[0]?`<img src="${esc(im[0])}" alt="${esc(p.title)}">`:svgI(p.category)}</div>
   ${im.length>1?`<div class="th">${im.map((u,k)=>`<button type="button" data-u="${esc(u)}" aria-current="${k===0}" aria-label="Photo ${k+1}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>`:''}</div>
   <div class="t"><button class="x" type="button" aria-label="Close" id="cls">×</button><span class="cat">${esc(p.category)}${p.type?' · '+esc(p.type):''}</span><h2>${esc(p.title)}</h2>
-  <div class="pr">${priceH(p)}${onSale(p)?` <span class="badge" style="position:static;display:inline-block">-${pct(p)}%</span>`:''}</div><p>${esc(p.description)}</p>
-  <a class="btn btn-wa" href="${wa('Hello, I’m interested in: '+p.title)}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+  <div class="pr" id="mp"></div><p>${esc(p.description)}</p>${sizeH}${clH}${fbH}
+  <a class="btn btn-wa" id="eb" href="#" target="_blank" rel="noopener">Enquire on WhatsApp</a>
   <button class="btn btn-gold" type="button" id="ob">Order this item</button>
   <form class="f ord" id="of" hidden data-t="${esc(p.title)}">
    <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
@@ -444,17 +478,20 @@ function openP(i){
    <div><label class="l" for="om">Mobile number</label><input id="om" name="mobile" type="tel" inputmode="tel" required autocomplete="tel" placeholder="07..."></div>
    <div><label class="l" for="oa">Address</label><textarea id="oa" name="address" required autocomplete="street-address"></textarea></div>
    <div><label class="l" for="op">Postcode</label><input id="op" name="postcode" required autocomplete="postal-code"></div>
-   <div><label class="l" for="oi">Item details</label><textarea id="oi" name="item" required>${esc(p.title)}${p.price!==undefined&&p.price!==''?' ('+money(p.price)+')':''}
-Size / colour: </textarea></div>
+   <div><label class="l" for="oi">Item details (size, colour, fabric)</label><textarea id="oi" name="item" data-auto="1" required></textarea></div>
+   <p class="err" id="oerr" role="alert"></p>
    <button class="btn btn-gold" type="submit">Place order request</button>
    <small>We use these details only to process your order. After you tap the button, WhatsApp opens with your order ready: tap Send to confirm it with us.</small>
   </form></div></div>`;
- d.showModal();
+ d.showModal();refresh();
 }
 document.addEventListener('change',e=>{if(e.target.id==='so'){F.sort=e.target.value;drawGrid()}});
-document.addEventListener('input',e=>{if(e.target.id==='mn'){F.min=e.target.value;drawGrid()}if(e.target.id==='mx'){F.max=e.target.value;drawGrid()}});
+document.addEventListener('input',e=>{if(e.target.id==='oi')e.target.dataset.auto='0';if(e.target.id==='mn'){F.min=e.target.value;drawGrid()}if(e.target.id==='mx'){F.max=e.target.value;drawGrid()}});
 document.addEventListener('click',e=>{
  if(e.target.id==='ob'){const f=$('#of');f.hidden=!f.hidden;if(!f.hidden){f.scrollIntoView({block:'nearest'});f.querySelector('input[name=name]').focus()}return}
+ const o=e.target.closest('[data-sz],[data-cl],[data-fb]');
+ if(o&&!o.disabled){if(o.dataset.sz!==undefined)SEL.size=+o.dataset.sz;else if(o.dataset.cl!==undefined)SEL.colour=o.dataset.cl;else SEL.fabric=o.dataset.fb;
+  o.parentNode.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===o));refresh();return}
  const c=e.target.closest('[data-i]');if(c){openP(+c.dataset.i);return}
  const t=e.target.closest('.th button');if(t){$('#big').innerHTML=`<img src="${t.dataset.u}" alt="">`;document.querySelectorAll('.th button').forEach(x=>x.setAttribute('aria-current',x===t));return}
  if(e.target.id==='cls'||e.target===$('#dlg'))$('#dlg').close();
@@ -462,11 +499,19 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openP(+c.dataset.i)}});
 const FORM='https://formspree.io/f/xdegvwqa';
 function orderSubmit(f){
- const fd=new FormData(f),d=Object.fromEntries(fd);
+ const err=$('#oerr'),need=[];
+ if(sz(PR).length&&SEL.size==null)need.push('a size');
+ if(sz(PR)[SEL.size]&&sz(PR)[SEL.size].sold_out)need.push('an available size');
+ if($('#ocn')&&!SEL.colour)need.push('a colour');
+ if($('#ofn')&&!SEL.fabric)need.push('a fabric');
+ if(need.length){err.textContent='Please choose '+need.join(', ')+' above.';return}
+ err.textContent='';
+ const fd=new FormData(f),d=Object.fromEntries(fd),s0=sz(PR)[SEL.size];
  const msg='New order request\nItem: '+d.item+'\nName: '+d.name+'\nMobile: '+d.mobile+'\nAddress: '+d.address+'\nPostcode: '+d.postcode;
  const url=wa(msg);
  window.open(url,'_blank');
  fd.append('_subject','Order request: '+f.dataset.t);fd.append('product',f.dataset.t);
+ if(s0)fd.append('size',s0.name);if(SEL.colour)fd.append('colour',SEL.colour);if(SEL.fabric)fd.append('fabric',SEL.fabric);
  fetch(FORM,{method:'POST',body:fd,headers:{Accept:'application/json'}}).catch(()=>{});
  f.outerHTML='<div class="thanks" role="status"><h3>Almost done</h3><p>WhatsApp should now be open with your order ready. <b>Tap Send</b> in WhatsApp to confirm it with us. We’ll reply to check the details and arrange delivery.</p><p style="margin-top:14px"><a class="btn btn-wa" href="'+url+'" target="_blank" rel="noopener">Open WhatsApp again</a></p></div>';
 }
