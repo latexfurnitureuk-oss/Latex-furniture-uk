@@ -6,55 +6,117 @@ media:
     extensions: [jpg, jpeg, png, webp]
 
 content:
+  - name: sofas
+    label: Sofas
+    type: file
+    path: data/sofas.json
+    format: json
+    list: true
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - name: type
+        label: Style
+        type: select
+        options:
+          values: [Dylan sofa, Verona sofa]
+      - {name: new, label: "Show in New arrivals", type: boolean}
+      - {name: description, label: Description, type: text}
+      - name: prices
+        label: "Prices by size (leave empty if you do not sell that size)"
+        type: object
+        fields:
+          - {name: two_seater, label: "2 seater (£)", type: string}
+          - {name: three_seater, label: "3 seater (£)", type: string}
+          - {name: corner, label: "Corner sofa (£) - customer picks left or right", type: string}
+          - {name: u_shape, label: "U-shape sofa (£)", type: string}
+      - {name: discount, label: "Discount % (optional, e.g. 10)", type: string}
+      - {name: images, label: Photos, type: image, list: true}
+
+  - name: beds
+    label: Beds
+    type: file
+    path: data/beds.json
+    format: json
+    list: true
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - name: type
+        label: Style
+        type: select
+        options:
+          values: [Divan bed, Panel bed, Hilton bed, Florida bed, Ottoman storage bed, Sleigh bed, Arizona bed]
+      - {name: new, label: "Show in New arrivals", type: boolean}
+      - {name: description, label: Description, type: text}
+      - name: prices
+        label: "Bed WITHOUT mattress - price by size"
+        type: object
+        fields:
+          - {name: single, label: "Single 3FT (£)", type: string}
+          - {name: small_double, label: "Small double 4FT (£)", type: string}
+          - {name: double, label: "Double 4FT6 (£)", type: string}
+          - {name: king, label: "King size 5FT (£)", type: string}
+          - {name: super_king, label: "Super king 6FT (£)", type: string}
+      - name: prices_mattress
+        label: "Bed WITH mattress - price by size"
+        type: object
+        fields:
+          - {name: single, label: "Single 3FT (£)", type: string}
+          - {name: small_double, label: "Small double 4FT (£)", type: string}
+          - {name: double, label: "Double 4FT6 (£)", type: string}
+          - {name: king, label: "King size 5FT (£)", type: string}
+          - {name: super_king, label: "Super king 6FT (£)", type: string}
+      - {name: discount, label: "Discount % (optional, e.g. 10)", type: string}
+      - {name: images, label: Photos, type: image, list: true}
+
+  - name: mattresses
+    label: Mattresses
+    type: file
+    path: data/mattresses.json
+    format: json
+    list: true
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - {name: new, label: "Show in New arrivals", type: boolean}
+      - {name: description, label: Description, type: text}
+      - name: prices
+        label: "Price by size"
+        type: object
+        fields:
+          - {name: single, label: "Single 90x190 (£)", type: string}
+          - {name: small_double, label: "Small double 120x190 (£)", type: string}
+          - {name: double, label: "Double 135x190 (£)", type: string}
+          - {name: king, label: "King 150x200 (£)", type: string}
+          - {name: super_king, label: "Super king 180x200 (£)", type: string}
+      - {name: discount, label: "Discount % (optional, e.g. 10)", type: string}
+      - {name: images, label: Photos, type: image, list: true}
+
+  - name: wardrobes
+    label: Wardrobes
+    type: file
+    path: data/wardrobes.json
+    format: json
+    list: true
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - {name: new, label: "Show in New arrivals", type: boolean}
+      - {name: description, label: Description, type: text}
+      - {name: price, label: "Price (£)", type: string}
+      - {name: discount, label: "Discount % (optional, e.g. 10)", type: string}
+      - {name: images, label: Photos, type: image, list: true}
+
   - name: products
-    label: Products
+    label: Older products (before the split)
     type: file
     path: data/products.json
     format: json
     list: true
     fields:
       - {name: title, label: Title, type: string, required: true}
-      - name: category
-        label: Category
-        type: select
-        required: true
-        options:
-          values: [Sofas, Beds, Mattresses, Wardrobes]
-      - name: type
-        label: Style (optional, must match the category)
-        type: select
-        options:
-          values: [Dylan sofa, Verona sofa, Divan bed, Panel bed, Hilton bed, Florida bed, Ottoman storage bed, Sleigh bed, Arizona bed]
-      - {name: price, label: "Price (only if no size prices below, e.g. 499)", type: string}
+      - {name: category, label: Category, type: select, options: {values: [Sofas, Beds, Mattresses, Wardrobes]}}
+      - {name: price, label: "Price (£)", type: string}
       - {name: old_price, label: "Old price (optional)", type: string}
       - {name: new, label: "Show in New arrivals", type: boolean}
       - {name: description, label: Description, type: text}
-      - name: prices
-        label: "Prices by size (leave a size empty if you do not sell it)"
-        type: object
-        fields:
-          - {name: two_seater, label: "Sofa: 2 seater (£)", type: string}
-          - {name: three_seater, label: "Sofa: 3 seater (£)", type: string}
-          - {name: corner, label: "Sofa: Corner sofa (£)", type: string}
-          - {name: u_shape, label: "Sofa: U-shape sofa (£)", type: string}
-          - {name: single, label: "Bed or mattress: Single 90x190 (£)", type: string}
-          - {name: small_double, label: "Bed or mattress: Small double 120x190 (£)", type: string}
-          - {name: double, label: "Bed or mattress: Double 135x190 (£)", type: string}
-          - {name: king, label: "Bed or mattress: King 150x200 (£)", type: string}
-          - {name: super_king, label: "Bed or mattress: Super king 180x200 (£)", type: string}
-      - name: old_prices
-        label: "Old prices by size (optional, to show a discount)"
-        type: object
-        fields:
-          - {name: two_seater, label: "Sofa: 2 seater (£)", type: string}
-          - {name: three_seater, label: "Sofa: 3 seater (£)", type: string}
-          - {name: corner, label: "Sofa: Corner sofa (£)", type: string}
-          - {name: u_shape, label: "Sofa: U-shape sofa (£)", type: string}
-          - {name: single, label: "Bed or mattress: Single (£)", type: string}
-          - {name: small_double, label: "Bed or mattress: Small double (£)", type: string}
-          - {name: double, label: "Bed or mattress: Double (£)", type: string}
-          - {name: king, label: "Bed or mattress: King (£)", type: string}
-          - {name: super_king, label: "Bed or mattress: Super king (£)", type: string}
       - {name: images, label: Photos, type: image, list: true}
 
   - name: fabrics
