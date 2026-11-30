@@ -1,7 +1,7 @@
 [
   {
     "name": "Soft matte",
-    "hidden": true,
+    "hidden": false,
     "colours": [
       "Cream",
       "Sand",
@@ -17,7 +17,7 @@
   },
   {
     "name": "Plush velvet",
-    "hidden": true,
+    "hidden": false,
     "colours": [
       "Steel",
       "Silver",
@@ -37,7 +37,7 @@
   },
   {
     "name": "Chenille",
-    "hidden": true,
+    "hidden": false,
     "colours": [
       "Cream",
       "Mink",
@@ -54,7 +54,7 @@
   },
   {
     "name": "Crushed velvet",
-    "hidden": true,
+    "hidden": false,
     "colours": [
       "White",
       "Silver",
